@@ -1,0 +1,52 @@
+name: stalecheck
+description: >
+  Staleness gate for CI: probe your docs/feed URLs and get an honest
+  FRESH | STALE | UNVERIFIABLE verdict per entry. Exit code 0 = all fresh,
+  1 = stale, 2 = probe error (no evidence), 3 = usage/config error.
+  Contract v1.1.0 (stalecheck-cli), zero dependencies, Node >= 18.
+author: heart100313-glitch
+branding:
+  icon: check
+  color: green
+
+inputs:
+  file:
+    description: >
+      Path to the stalecheck config (JSON: {entries:[{label,url,mode,expected_stamp}],
+      max_age_seconds}) or a bare array of entries. If neither config nor
+      feed-url is given, defaults to ./stalecheck.json.
+    required: false
+    default: ''
+  feed-url:
+    description: >
+      Optional URL of a stalecheck config JSON (served over http(s)). The
+      action downloads it to a temp file and runs it. Takes precedence over
+      `file` when non-empty.
+    required: false
+    default: ''
+  max-age:
+    description: >
+      Optional freshness window in seconds, overriding max_age_seconds in
+      the config (must be a non-negative integer).
+    required: false
+    default: ''
+
+outputs:
+  report-json:
+    description: >
+      The full stalecheck machine-readable report (JSON string:
+      {ok, contract_version, summary:{entries,fresh,stale,unverifiable},
+      results:[...], ...}). Written to both this output and $RUNNER_TEMP.
+  stale-count:
+    description: Number of STALE entries (0 = no stale sources).
+  unverifiable-count:
+    description: Number of UNVERIFIABLE entries (probe errors - no freshness evidence).
+  exit-code:
+    description: >
+      The stalecheck exit code that drove the run: 0 all FRESH, 1 any STALE,
+      2 any UNVERIFIABLE (probe error), 3 usage/config error. The action
+      itself always exits 0 so you can branch on this output.
+
+runs:
+  using: node20
+  main: bin/action.mjs

@@ -1,0 +1,35 @@
+{
+  "name": "stalecheck-cli",
+  "version": "1.1.0",
+  "description": "Portable staleness checker: probe {label,url} entries against live origins, get honest FRESH | STALE | UNVERIFIABLE verdicts. Exact elapsed math, no calendar-day guesses, never fake freshness. Zero dependencies.",
+  "type": "module",
+  "bin": {
+    "stalecheck": "bin/stalecheck.mjs"
+  },
+  "files": [
+    "bin",
+    "stalecheck.example.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "staleness",
+    "freshness",
+    "documentation",
+    "drift",
+    "monitoring",
+    "cli"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/heart100313-glitch/stalecheck-cli.git"
+  },
+  "homepage": "https://heartwood-staleness-check.g7rgjskkw6.workers.dev/",
+  "publishConfig": {
+    "access": "public"
+  }
+}

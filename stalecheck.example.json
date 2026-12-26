@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "label": "portfolio hub",
+      "url": "https://heartwood-portfolio.g7rgjskkw6.workers.dev/",
+      "mode": "headers"
+    },
+    {
+      "label": "staleness-check hosted contract",
+      "url": "https://heartwood-staleness-check.g7rgjskkw6.workers.dev/version"
+    },
+    {
+      "label": "npm express latest publish",
+      "url": "https://registry.npmjs.org/express",
+      "mode": "stamp"
+    }
+  ],
+  "max_age_seconds": 604800
+}
